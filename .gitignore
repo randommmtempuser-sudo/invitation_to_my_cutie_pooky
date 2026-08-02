@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# сборка build.py — 2.9 МБ, собирается локально за пару секунд
+invitation.html
