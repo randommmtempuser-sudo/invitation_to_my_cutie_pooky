@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08040c">
+<meta name="robots" content="noindex, nofollow">
+<title>Приглашение</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="preload">
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="ic-hands" viewBox="0 0 32 32">
+      <path d="M16 13.4c1.6-3.6 7.2-3.3 8.2.6.8 3.1-2.2 6.2-5 8.3-1.5 1.1-2.6 1.9-3.2 2.3-.6-.4-1.7-1.2-3.2-2.3-2.8-2.1-5.8-5.2-5-8.3 1-3.9 6.6-4.2 8.2-.6Z"/>
+      <path d="M3 20.5c1 2.6 2.7 4.8 5 6.5"/>
+      <path d="M29 20.5c-1 2.6-2.7 4.8-5 6.5"/>
+      <path d="M6.4 27.6 5 30M11 29.3 10.4 32M25.6 27.6 27 30M21 29.3 21.6 32"/>
+    </symbol>
+
+    <symbol id="ic-sleep" viewBox="0 0 32 32">
+      <path d="M25.5 19.8A10.6 10.6 0 0 1 12.2 6.5a10.6 10.6 0 1 0 13.3 13.3Z"/>
+      <path d="M18.5 4h5l-5 6h5"/>
+      <path d="M25.5 12.5h3.8l-3.8 4.6h3.8"/>
+    </symbol>
+
+    <symbol id="ic-masks" viewBox="0 0 32 32">
+      <path d="M3.2 8.6c3.4-1 6.7-1 10.1 0 .4 5.4-.1 9.4-1.6 12-1.6 2.9-5.3 2.9-6.9 0-1.5-2.6-2-6.6-1.6-12Z"/>
+      <path d="M6 13.2h.02M10.6 13.2h.02"/>
+      <path d="M6.4 17.6c1.4 1.4 3.4 1.4 4.8 0"/>
+      <path d="M18.7 11.4c3.4-1 6.7-1 10.1 0 .4 5.4-.1 9.4-1.6 12-1.6 2.9-5.3 2.9-6.9 0-1.5-2.6-2-6.6-1.6-12Z"/>
+      <path d="M21.5 16h.02M26.1 16h.02"/>
+      <path d="M21.9 21.5c1.4-1.4 3.4-1.4 4.8 0"/>
+    </symbol>
+
+    <symbol id="ic-popcorn" viewBox="0 0 32 32">
+      <path d="M7.5 13.5h17l-1.8 15.2a1.6 1.6 0 0 1-1.6 1.4H10.9a1.6 1.6 0 0 1-1.6-1.4L7.5 13.5Z"/>
+      <path d="M13 13.8 12 30M19 13.8 20 30"/>
+      <path d="M9.6 13.3a2.9 2.9 0 0 1 .4-5.2 3.4 3.4 0 0 1 5.1-4 3.4 3.4 0 0 1 5.6 1.5 3 3 0 0 1 3 4.4 2.9 2.9 0 0 1-1.4 3.3"/>
+      <path d="M14.4 4.6a3.2 3.2 0 0 0-.2 4.3M20.7 5.8a3.1 3.1 0 0 1 .4 4"/>
+    </symbol>
+
+    <symbol id="ic-eye" viewBox="0 0 32 32">
+      <path d="M1.8 16S7 7.6 16 7.6 30.2 16 30.2 16 25 24.4 16 24.4 1.8 16 1.8 16Z"/>
+      <path d="M16 13.1c.8-1.8 3.6-1.6 4.1.3.4 1.6-1.1 3.1-2.5 4.1-.7.6-1.3.9-1.6 1.1-.3-.2-.9-.5-1.6-1.1-1.4-1-2.9-2.5-2.5-4.1.5-1.9 3.3-2.1 4.1-.3Z"/>
+      <path d="M4.6 8.2 3 5.6M27.4 8.2 29 5.6M16 6.6V3.6"/>
+    </symbol>
+
+    <symbol id="ic-chevron" viewBox="0 0 24 24">
+      <path d="M5 8.5 12 15.5 19 8.5"/>
+    </symbol>
+  </defs>
+</svg>
+
+
+<canvas id="bgfx" aria-hidden="true"></canvas>
+
+<div class="aurora" aria-hidden="true">
+  <span class="au au-1"></span>
+  <span class="au au-2"></span>
+  <span class="au au-3"></span>
+</div>
+
+<div class="beams" aria-hidden="true">
+  <span class="beam beam-a"></span>
+  <span class="beam beam-b"></span>
+</div>
+
+<div class="rail rail-l" aria-hidden="true"></div>
+<div class="rail rail-r" aria-hidden="true"></div>
+
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+
+<div id="gallery" aria-hidden="true"></div>
+<div id="hearts" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+
+<main id="page">
+
+  <section class="sc hero" id="hero">
+    <h1 class="title reveal" data-d="0">
+      <span class="shine">Приглашение</span>
+    </h1>
+
+    <p class="subtitle reveal" data-d="1">на свидание</p>
+
+    <div class="rule reveal" data-d="2">
+      <i></i>
+      <svg viewBox="0 0 24 24" class="rule-heart"><path d="M12 21s-8.5-5.2-8.5-11A4.7 4.7 0 0 1 12 7.4 4.7 4.7 0 0 1 20.5 10c0 5.8-8.5 11-8.5 11Z"/></svg>
+      <i></i>
+    </div>
+
+    <a class="scroll-hint reveal" data-d="3" href="#letter">
+      <span>листай вниз</span>
+      <svg class="ic"><use href="#ic-chevron"></use></svg>
+    </a>
+  </section>
+
+
+  <section class="sc letter" id="letter">
+    <div class="card reveal">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+
+      <p class="lede">Моя неземная миледи, ваша красота заставляет меня и весь мир сомневаться, что это реальность,</p>
+      <p>наша история, наши разговоры, прогулки, наша с тобой жизнь похожа на романтический фильм, некоторые на комедийный конечно:)</p>
+      <p>но этот фильм прекрасен потому что в нем есть ты:)</p>
+      <p class="close">Я бы хотел пригласить вас на свидание, чтобы мы посмотрели на наших жалких пародий, которые пытаются сделать фильм искусственным образом:)</p>
+    </div>
+  </section>
+
+
+  <section class="sc bonuses" id="bonuses">
+    <header class="sc-head reveal">
+      <p class="eyebrow">в стоимость билета входит</p>
+      <h2>Бонусы</h2>
+    </header>
+
+    <div class="tickets">
+      <article class="ticket reveal" data-d="0">
+        <div class="stub"><span>БОНУС</span><b>01</b></div>
+        <div class="body">
+          <svg class="ic"><use href="#ic-hands"></use></svg>
+          <p>Я буду держать ваши руки во всех моментах фильма:)</p>
+        </div>
+      </article>
+
+      <article class="ticket reveal" data-d="1">
+        <div class="stub"><span>БОНУС</span><b>02</b></div>
+        <div class="body">
+          <svg class="ic"><use href="#ic-sleep"></use></svg>
+          <p>Если вдруг вы будете уставшая или решите что вам нужно вздремнуть, мои руки и плечи к вашим услугам</p>
+        </div>
+      </article>
+
+      <article class="ticket reveal" data-d="2">
+        <div class="stub"><span>БОНУС</span><b>03</b></div>
+        <div class="body">
+          <svg class="ic"><use href="#ic-masks"></use></svg>
+          <p>Мы вместе поугараем или поплакаваем над фильмом</p>
+        </div>
+      </article>
+
+      <article class="ticket reveal" data-d="3">
+        <div class="stub"><span>БОНУС</span><b>04</b></div>
+        <div class="body">
+          <svg class="ic"><use href="#ic-popcorn"></use></svg>
+          <p>Мы вкусно покушаем во время фильма:)</p>
+        </div>
+      </article>
+
+      <article class="ticket reveal wide" data-d="4">
+        <div class="stub"><span>БОНУС</span><b>05</b></div>
+        <div class="body">
+          <svg class="ic"><use href="#ic-eye"></use></svg>
+          <p>Я смогу посмотреть на ваши глаза которые гораздо интереснее и красивее чем фильм и увидите мои, наполненные любви к вам:)</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+
+  <section class="sc ask" id="ask">
+    <h2 class="question reveal">Вы подумаете над тем, чтобы пойти со мной на свидание?</h2>
+
+    <div class="choice reveal" data-d="1" id="choice">
+      <button class="btn btn-yes" id="btn-yes" type="button"><span>Да:)</span></button>
+      <button class="btn btn-no"  id="btn-no"  type="button"><span>Нет:(</span></button>
+    </div>
+  </section>
+
+  <footer class="foot" aria-hidden="true">
+    <svg viewBox="0 0 24 24" class="rule-heart"><path d="M12 21s-8.5-5.2-8.5-11A4.7 4.7 0 0 1 12 7.4 4.7 4.7 0 0 1 20.5 10c0 5.8-8.5 11-8.5 11Z"/></svg>
+  </footer>
+</main>
+
+
+<div id="penguin" class="off" aria-hidden="true">
+  <div class="peng-hop">
+    <svg viewBox="0 0 180 224">
+      <defs>
+        <linearGradient id="pg-body" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0"   stop-color="#3d3c4e"/>
+          <stop offset=".55" stop-color="#26253a"/>
+          <stop offset="1"   stop-color="#181829"/>
+        </linearGradient>
+        <linearGradient id="pg-belly" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffffff"/>
+          <stop offset="1" stop-color="#e7e2d6"/>
+        </linearGradient>
+        <linearGradient id="pg-beak" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffc964"/>
+          <stop offset="1" stop-color="#f0951f"/>
+        </linearGradient>
+      </defs>
+
+      <ellipse class="pg-shadow" cx="90" cy="209" rx="46" ry="8"/>
+
+      <g class="pg-feet">
+        <path d="M62 190c-10 2-18 7-18 11 0 3 5 5 13 5h16c4 0 6-2 6-5 0-5-7-11-17-11Z"/>
+        <path d="M118 190c10 2 18 7 18 11 0 3-5 5-13 5h-16c-4 0-6-2-6-5 0-5 7-11 17-11Z"/>
+      </g>
+
+      <g class="pg-wing pg-wing-l">
+        <path d="M31 92c-13 15-14 55 2 72 8 8 13 4 11-6-6-24-6-46-2-62 1-6-6-9-11-4Z"/>
+      </g>
+      <g class="pg-wing pg-wing-r">
+        <path d="M149 92c13 15 14 55-2 72-8 8-13 4-11-6 6-24 6-46 2-62-1-6 6-9 11-4Z"/>
+      </g>
+
+      <path class="pg-body" d="M90 12c43 0 63 40 63 94 0 62-26 96-63 96S27 168 27 106C27 52 47 12 90 12Z"/>
+      <path class="pg-belly" d="M90 46c28 0 42 33 42 74 0 45-18 66-42 66s-42-21-42-66c0-41 14-74 42-74Z"/>
+
+      <ellipse class="pg-blush" cx="53" cy="112" rx="13" ry="8"/>
+      <ellipse class="pg-blush" cx="127" cy="112" rx="13" ry="8"/>
+
+      <g class="pg-eyes">
+        <ellipse class="pg-eye-w" cx="70" cy="88" rx="13" ry="14"/>
+        <ellipse class="pg-eye-w" cx="110" cy="88" rx="13" ry="14"/>
+        <circle class="pg-pupil" cx="72" cy="90" r="7"/>
+        <circle class="pg-pupil" cx="112" cy="90" r="7"/>
+        <circle class="pg-glint" cx="75" cy="86" r="2.6"/>
+        <circle class="pg-glint" cx="115" cy="86" r="2.6"/>
+      </g>
+      <path class="pg-mouth" d="M56 112Q90 84 124 112 90 150 56 112Z"/>
+      <ellipse class="pg-tongue" cx="88" cy="128" rx="15" ry="9"/>
+      <g class="pg-beak-up-g">
+        <path class="pg-beak-up" d="M56 112Q90 88 124 112 90 124 56 112Z"/>
+      </g>
+      <g class="pg-beak-lo-g">
+        <path class="pg-beak-lo" d="M56 112Q90 136 124 112 90 100 56 112Z"/>
+      </g>
+
+      <g class="pg-bow">
+        <path d="M90 158c-8-9-22-11-22-1s14 8 22-1Z"/>
+        <path d="M90 158c8-9 22-11 22-1s-14 8-22-1Z"/>
+        <circle cx="90" cy="157.5" r="5.2"/>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<div id="speech" class="off" aria-hidden="true"><p></p><i class="tail"></i></div>
+
+
+<div id="finale" class="off">
+  <div class="finale-inner">
+    <div class="finale-badge">💞</div>
+    <h2 class="finale-text" id="finale-text"></h2>
+    <button class="replay" id="replay" type="button">ещё раз ✨</button>
+  </div>
+</div>
+
+
+<div class="curtain c-l" aria-hidden="true"></div>
+<div class="curtain c-r" aria-hidden="true"></div>
+<div class="valance" aria-hidden="true"></div>
+<div class="flash" id="flash" aria-hidden="true"></div>
+
+<div id="leader" class="off" aria-hidden="true">
+  <svg viewBox="0 0 300 300">
+    <g class="lead-static">
+      <circle cx="150" cy="150" r="140"/>
+      <circle cx="150" cy="150" r="112"/>
+      <circle cx="150" cy="150" r="52"/>
+      <path d="M150 4v292M4 150h292"/>
+    </g>
+    <g class="lead-wiper">
+      <path d="M150 150 L150 10 A140 140 0 0 1 290 150 Z"/>
+    </g>
+  </svg>
+  <div class="lead-num" id="lead-num">3</div>
+</div>
+
+<div id="gate">
+  <div class="gate-inner">
+    <p class="gate-kicker">только для одной зрительницы</p>
+    <button class="gate-btn" id="gate-btn" type="button" aria-label="Начать">
+      <span class="ring"></span><span class="ring r2"></span>
+      <svg viewBox="0 0 24 24" class="play"><path d="M8 5.5 19 12 8 18.5Z"/></svg>
+    </button>
+    <p class="gate-hint">нажмите, чтобы начать</p>
+    <p class="gate-sub">🔊 со звуком — лучше</p>
+  </div>
+</div>
+
+<button id="sound" class="off" type="button" aria-label="Звук">
+  <svg viewBox="0 0 24 24" class="on"><path d="M4 9.5h3.6L13 5v14L7.6 14.5H4Z"/><path d="M16.5 9a4.2 4.2 0 0 1 0 6"/><path d="M19 6.5a7.8 7.8 0 0 1 0 11"/></svg>
+  <svg viewBox="0 0 24 24" class="mute"><path d="M4 9.5h3.6L13 5v14L7.6 14.5H4Z"/><path d="m17 9.5 5 5m0-5-5 5"/></svg>
+</button>
+
+<script src="app.js"></script>
+</body>
+</html>
